@@ -21,9 +21,9 @@ set(LWLOG_SOURCE_FILES
 
 message("Creating lwlog library")
 add_library(lwlog_lib STATIC ${LWLOG_SOURCE_FILES})
-target_include_directories(lwlog_lib PUBLIC  
-    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/lwlog/src/>  
-    $<INSTALL_INTERFACE:/lwlog/src/>
+# The installed include directory comes from INCLUDES DESTINATION in install(TARGETS).
+target_include_directories(lwlog_lib PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/lwlog/src>
 )
 add_library(lwlog::lwlog_lib ALIAS lwlog_lib)
 
